@@ -37,8 +37,6 @@ Everything runs from plain chat messages — no CLI, nothing to configure after 
 | `done` or `skip rest` | Ends the current queue; untapped options are dropped. |
 | `add <profile URL or name> to the pod` | Adds a creator to `members.json` (name matches are confirmed with you before saving). |
 | `remove <name> from the pod` | Removes a creator from `members.json`. |
-| `set delay <seconds>` | Configures dwell delay before reading and typing simulation (default: 15s). |
-| `set retry limit <N>` | Configures maximum retry attempts for DOM element discovery and submission (default: 3). |
 
 First run with an empty `members.json`? Just say `run propel sweep` — Muse runs the guided setup first (your own profile URL + your pod list), then sweeps.
 
@@ -96,6 +94,13 @@ When you approve a comment via chat, Muse executes with strict anti-bot protecti
   - **3️⃣ Socratic Question**: Thoughtful question prompting the author to reply.
 
 ---
+
+## 📋 Operational Notes (learned in production)
+
+- **One comment per post, one reply per comment — across all days.** Before surfacing a card, Muse checks every prior day's sweep file and the already-commented list, and re-checks the live thread in both "Most relevant" and "Most recent" sorts before posting. A post you already commented on is never re-surfaced.
+- **Sign-in walls are usually throttling, not a logout.** If a wall flashes mid-sweep or mid-post, Muse waits 30–60 seconds on the page, goes back to the feed, and restarts from where it left off. Only if that fails does it ask you to sign in — with Google ("Continue with Google"), never a username/password form.
+- **State file:** each day's sweep is recorded in `sweeps/YYYY-MM-DD.json`, and every surfaced entry carries its 3 drafted options, so nothing is lost if a chat report gets summarized.
+- **Large threads:** posts with 100+ comments that can't be fully verified are held with no card until a full thread check is possible.
 
 ## 📋 Example Chat Interaction
 
