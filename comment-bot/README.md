@@ -42,6 +42,12 @@ First run with an empty `members.json`? Just say `run propel sweep` — Muse run
 
 ---
 
+## 💬 Approvals on WhatsApp (added 2026-11-20)
+
+Prefer approving from your phone? Link Muse to WhatsApp in the Muse app and all sweep cards, reply cards, and series drafts arrive in a one-to-one WhatsApp chat with Muse instead of the main chat. Tap the POST buttons where they render, or just type `POST 1` / `POST 2` / `POST 3` — typed approvals work the same as here. Posting still waits for the final wave and still needs your explicit approval of the exact text. Each friend who sets this up from the repo links their own Muse to their own WhatsApp.
+
+---
+
 ## 🪞 Self Mode: Never Miss a Comment on Your Own Posts
 
 Run **`run self sweep`** and Muse flips the lens:
@@ -79,6 +85,7 @@ When you approve a comment via chat, Muse executes with strict anti-bot protecti
 3. **Pod roster (`members.json`)**:
    - On first run you don't need to edit anything by hand — Muse walks you through it: it asks for your own LinkedIn profile URL, then collects the creators you want in your pod (URLs or names; name matches are confirmed with you before saving) and writes `members.json` for you.
    - Anytime after that, just say "add <profile> to the pod" or "remove <name> from the pod" in chat, or edit `members.json` directly: set `"my_profile_url"` to your own profile URL (so Muse never comments on your own posts) and keep pod members in the `"members"` array (up to 20).
+4. **Choose where cards land** — Muse asks during first-run setup: keep sweep cards in this chat, or deliver them to WhatsApp? If you pick WhatsApp, connect it in the Muse app and Muse points the scheduled sweeps (and the series drafter, if you want) at the WhatsApp chat. Either choice works, and you can switch later just by asking.
 
 ---
 
@@ -101,6 +108,8 @@ When you approve a comment via chat, Muse executes with strict anti-bot protecti
 - **Sign-in walls are usually throttling, not a logout.** If a wall flashes mid-sweep or mid-post, Muse waits 30–60 seconds on the page, goes back to the feed, and restarts from where it left off. Only if that fails does it ask you to sign in — with Google ("Continue with Google"), never a username/password form.
 - **State file:** each day's sweep is recorded in `sweeps/YYYY-MM-DD.json`, and every surfaced entry carries its 3 drafted options, so nothing is lost if a chat report gets summarized.
 - **Large threads:** posts with 100+ comments that can't be fully verified are held with no card until a full thread check is possible.
+- **Micro-batch waves (added 2026-11-19):** every scheduled sweep runs in 3 sequential waves, 15 minutes apart, one LinkedIn session at a time — never parallel. Pod waves cover 5 members each (A: Madhan, Sravan, Ciucci, Funk, Lee; B: Rajendra, Sridhar, Krishna, Gaurav, Vamsi; C: Robin, Narendra, Dharani, Aurobinda, Murali); self waves cover your posts by recency (newest 4, next 4, rest). Each wave's cards land as soon as that wave finishes. Taps on early-wave cards queue up and post only after the final wave reports the sweep complete. Pod morning 07:45/08:00/08:15, pod midday 12:37/12:52/13:07, pod evening 18:52/19:07/19:22; self early 06:52, morning 08:52, midday 11:52, afternoon 14:52, evening 17:52, each followed by waves at +15 and +30 minutes.
+- **WhatsApp delivery (added 2026-11-20):** all 24 wave crons and the daily series drafter deliver to the WhatsApp side chat once it is linked; move delivery by setting each job's delivery chat to the WhatsApp chat ID and rewording "main chat" in the job bodies to "WhatsApp chat". Approvals work by tap or by typing `POST 1/2/3`.
 
 ## 📋 Example Chat Interaction
 

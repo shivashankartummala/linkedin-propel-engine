@@ -28,6 +28,12 @@ Before any sweep (Pod Mode or Self Mode), validate `~/workspace/custom-skills/li
 
 4. **Read the roster back** — the user's own profile plus every member saved — and ask: add anyone else, or start sweeping? Then proceed to the requested sweep.
 
+5. **Ask where sweep cards should land** — offer the choice explicitly, and honor whichever the user picks:
+   > "One last thing: where should the sweep cards and approvals land — here in this Muse chat, or on WhatsApp?"
+   - **Stay in Muse (default):** scheduled sweeps and drafts deliver to the main chat. Nothing else to configure.
+   - **WhatsApp:** share the Connect WhatsApp link (`https://agent.meta.ai/connect/channel?service=whatsapp`) and wait for the user to finish linking in the app. Once linked, find the WhatsApp side chat's chat ID (it appears in the chat list as "WhatsApp"), set every scheduled wave cron job's delivery to that chat ID, and reword any "main chat" references in the job bodies to "the WhatsApp chat". Move the daily series drafter the same way if the user wants drafts there too. Verify one job's delivery after the move before confirming.
+   - Never assume WhatsApp — a user who skips the question or says "keep it here" stays in Muse. Either choice can be switched later just by asking.
+
 **Anytime changes**: "add <URL or name> to the pod" runs steps 2–4 for that one profile; "remove <name> from the pod" deletes that member and confirms the new roster. Both write through to `members.json` immediately.
 
 ---
@@ -139,6 +145,32 @@ When instructed to "Check pod posts", "Run Propel sweep", or when triggered on a
 - **One comment per post, one reply per comment — across ALL days, not just today.** Before surfacing anything, check the guard against every prior day's sweep file and the running already-commented list. A post the user already commented on is never re-surfaced, even if it appears fresh again.
 - Sweep-time comment counts routinely differ from live counts at posting time — always report both, and verify post identity by author and URL, never by a hook or figure alone.
 - Large threads (100+ comments) that cannot be fully verified are held with no card until a full thread verification is possible.
+
+---
+
+## 🌊 Micro-batch waves (added 2026-11-19)
+
+Scheduled sweeps no longer dump all cards at once after the full batch. Each sweep runs in **3 sequential waves, 15 minutes apart, one LinkedIn session at a time — never parallel, never multiple sessions or subagents at once**. Each wave delivers its own cards as soon as it finishes, so the user can start tapping while later waves are still running.
+
+- **Pod waves** (15 members, 5 per wave, in `members.json` order): Wave A — Madhan Vadlamudi, Sravan Ananthula, Federico Ciucci, Jeffrey Funk, Michael Lee. Wave B — Rajendra Krishna Gokidi, Sridhar Babu, Krishna Kumari Simha, Gaurav Bhargava, Vamsi Minnakanti. Wave C — Robin Jose, Narendra Cherlopalli, Dharani Rangaraj, Aurobinda Mondal, Murali Krishna.
+- **Self waves** (own posts, 72h window, by recency newest first): Wave 1 — the 4 most recent posts. Wave 2 — posts 5–8. Wave 3 — all remaining posts. If a new post appears between waves and shifts the slices, the state-file dedupe below covers it — never surface the same comment twice.
+- **Wave schedule (PT):** Pod morning 07:45/08:00/08:15; pod midday 12:37/12:52/13:07 (moved from 11:52 so it never overlaps self-midday); pod evening 18:52/19:07/19:22. Self early 06:52/07:07/07:22; self morning 08:52/09:07/09:22; self midday 11:52/12:07/12:22; self afternoon 14:52/15:07/15:22; self evening 17:52/18:07/18:22. No two wave jobs ever overlap.
+- **State file:** every wave reads the day's `sweeps/YYYY-MM-DD.json` first if it exists and APPENDS its entries to `pod_surfaced` / `self_surfaced` — never overwrite the file or another wave's entries. Each entry's `sweep` field names its wave (e.g. `pod-morning-w1`, `self-evening-w3`).
+- **Wave reports:** each wave's report says "WAVE N OF 3" at the top. Waves 1–2 end with: "More waves follow — posting is held until the final wave." Wave 3 ends with: "Final wave — sweep complete, the posting queue may now run."
+- **Posting gate (WhatsApp chat):** taps on wave 1–2 cards are QUEUED, not posted — record each tap in `~/workspace/goals/linkedin-propel-engagement-copilot/hidden_files/posting-queue-YYYY-MM-DD-<slot>.json` in tap order, and tell the user it is queued until the sweep completes. When the final wave (w3) reports, run the whole queue in tap order in ONE browser task, with the usual pre-post checks in both sorts and human pacing. Taps that arrive after the final wave has already reported post immediately, the normal way.
+- **Failed wave:** if a non-final wave fails, its slice is skipped that round and the queue still runs when the final wave reports — note the gap. If the final wave itself fails, hold the queue and surface the failure to the user instead of posting blind.
+- **Manual sweeps** (`run propel sweep` / `run self sweep` from chat) follow the same waves, driven from the WhatsApp chat: one browser task per wave, cards delivered between waves, taps queued, posting only after the last wave.
+
+---
+
+## 💬 WhatsApp delivery (added 2026-11-20)
+
+Sweep cards, reply cards, and series drafts can be delivered to the user on WhatsApp instead of the main Muse chat. First-run setup asks this as step 5 — Muse chat or WhatsApp — and configures delivery accordingly; either choice can be switched later just by asking.
+
+- **Connect first:** link Muse to WhatsApp through the Muse app's WhatsApp connection (Connect WhatsApp flow). This creates a one-to-one side chat with Muse titled "WhatsApp". Each person links their own Muse to their own WhatsApp — the skill files are the shared workflow, not a shared bot.
+- **Delivery:** all 24 scheduled wave cron jobs (9 pod waves, 15 self waves) and the daily series drafter deliver their reports to the WhatsApp chat. To move delivery, set each job's delivery chat to the WhatsApp side chat's chat ID and reword any "main chat" references in the job body to "the WhatsApp chat" so workers describe the right place.
+- **Approvals:** tap the POST 1 / POST 2 / POST 3 buttons where they render, or type `POST 1`, `POST 2`, `POST 3` (optionally with the creator's name, e.g. `Lee: POST 2`) — typed approvals work exactly as in the main chat. `done` / `skip rest` end the queue.
+- **Posting:** unchanged — approvals queue until the final wave reports, then posting runs in one browser task with the usual pre-post checks in both sorts and human pacing. Nothing posts without the user's explicit approval of the exact text.
 
 ---
 
