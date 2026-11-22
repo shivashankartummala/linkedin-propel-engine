@@ -89,6 +89,7 @@ When instructed to "Check pod posts", "Run Propel sweep", or when triggered on a
      `{creator_profile_url}/recent-activity/all/`
    - Inspect the top posts for any update published within the past 24 hours (look for relative timestamps like `1h`, `4h`, `12h`, `1d`).
    - If no post was published in the last 24 hours, move to the next member.
+   - **Inter-profile delay:** after finishing one member's profile, wait 20 seconds before opening the next member's profile — dwell on the current page, scroll gently, click nothing. This 20-second gap applies between every two profiles, whether or not the previous member had a fresh post.
 
 3. **Draft 3 Distinct Comment Angles**:
    For any fresh post found, read the post hook and thesis, and draft exactly 3 comments following the strict rules below:
@@ -187,6 +188,7 @@ When instructed to "Run self sweep", "Self mode", or "Check my comments":
 
 3. **Collect Unanswered Comments**:
    - For each fresh own post, open it and read all comments.
+   - **Inter-post delay:** after finishing one post, wait 20 seconds before opening the next post — dwell on the current page, scroll gently, click nothing.
    - Expand collapsed reply threads on each comment BEFORE deciding whether the user already replied — a missed nested reply causes false-positive cards.
    - A comment qualifies for a reply card only if BOTH hold:
      - It was NOT authored by the user (never draft replies to the user's own comments).
@@ -273,7 +275,10 @@ When the user replies with approval (e.g. `POST 1`, `Lee: POST 2` from a tapped 
    - If a submit attempt has an unknown outcome (failed submit, retry error, tab bounce), re-check the thread in both sorts BEFORE re-posting — never blindly re-post. A first submit sometimes fails with no duplicate; verify by count plus the live comment.
    - For self-mode replies, LinkedIn pre-fills an @mention of the commenter in the reply box — remove it (Ctrl+A + Backspace if it is a mention chip) so the posted text is exactly the approved text.
 
-7. **Confirmation in Chat**:
+7. **Strict pacing on every action (posting, including queued comments)**:
+   - Strict human pacing applies to every action inside a profile — not just harvesting, but posting too. When a queue of approved comments is being posted, handle each one at full human pace (the full dwell, reading scroll, keystroke jitter, and proofreading pause above) and wait 20 seconds between finishing one post and opening the next. Never rush through a queue.
+
+8. **Confirmation in Chat**:
    - Reply immediately to the user in chat:
      > ✅ **Successfully published to [Creator Name]'s post!**
      > 💬 *"[Comment Text]"*

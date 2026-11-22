@@ -71,6 +71,7 @@ When you approve a comment via chat, Muse executes with strict anti-bot protecti
 3. **Keystroke Jitter**: Types character by character with 25–50ms delays and natural micro-pauses between words (no instant string injection).
 4. **Proofreading Pause**: Waits 3–5 seconds after typing before moving to the submit button.
 5. **Post Verification**: Waits 4–6 seconds after clicking submit to confirm the comment rendered in the feed.
+6. **Inter-profile delay**: Waits 20 seconds between visiting one profile and the next in a sweep, and 20 seconds between posts in self sweeps. Every action inside a profile — harvesting and posting queued comments alike — runs at strict human pacing.
 
 ---
 
