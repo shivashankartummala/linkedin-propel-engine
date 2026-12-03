@@ -112,6 +112,14 @@ When instructed to "Check pod posts", "Run Propel sweep", or when triggered on a
    - The recommended option must still obey every Strict Commenting Rule above (12–20 words, no emojis, no parentheses, no generic praise).
    - Another operator using this skill from the repo sets their own stance here — the rule is "the recommended pick follows the operator's stated stance", and Siva's anti-hype realist humanist stance above is the worked example.
 
+   ### 👍 Like the post while sweeping (added 2026-12-03)
+   For every fresh post you surface (a card is drafted for it), also like the post during the sweep:
+   - Like ONLY posts you surface. Never like a post you skip (already commented on, held thread, outside the window).
+   - Check the Like button state FIRST: if the post is already liked, do nothing — clicking an already-liked post removes the like. Click only when the button shows not-liked, then verify the like registered (button pressed / count moved). One click, never two.
+   - If the button state is unclear, the button is missing, or the like does not register, leave it and note it in the state-file entry — never click twice.
+   - Record `"liked": true/false` in the state-file entry, and say on the card whether the post was liked.
+   - Keep human pacing: a brief dwell on the post before the click, as part of reading it.
+
 4. **Deliver 1-Reply Action Card in Chat**:
    Format each post into the exact markdown structure below:
 
@@ -143,6 +151,7 @@ When instructed to "Check pod posts", "Run Propel sweep", or when triggered on a
 - Deliver each POD ALERT card as its OWN chat bubble (separate bubbles via message breaks), with that card's own `muse.create_options` widget attached directly beneath the card — one widget per card, never a single combined widget at the end of the output. The user reviews a card and taps without scrolling up and down.
 - Label each card's buttons `POST 1`, `POST 2`, `POST 3`. Each widget is created for exactly one card, so a tap on it maps unambiguously to that card's option N.
 - Mark the recommended option on the card: its angle heading carries `⭐ Recommended`, and one line under the options names it: `⭐ Recommended: POST N — <one-line reason>`.
+- Say on the card whether the post was liked during the sweep (`👍 Liked this post` or `Like did not register`).
 - The per-card buttons stay live under their cards for the whole queue. After a tapped comment is posted and verified, confirm in chat and point the user to the next card's buttons below its card — do not send a fresh combined widget.
 - One comment per post: if the user taps another option on a card that was already posted to, confirm with the user before posting a second comment on the same post.
 - Typed replies keep working exactly as before (`POST 1`, `Lee: POST 2`, or a custom edit). A reply of `done` or `skip rest` ends the queue.
@@ -154,6 +163,7 @@ When instructed to "Check pod posts", "Run Propel sweep", or when triggered on a
 - Each day's sweep writes to `sweeps/YYYY-MM-DD.json`: pod posts under `pod_surfaced`, self-mode comments under `self_surfaced`.
 - Every surfaced entry MUST carry an `"options"` array of exactly 3 strings, in order — the drafted options must survive in the state file even if the chat report gets summarized. A report that names a post without its 3 verbatim options is an incomplete run.
 - Every surfaced entry MUST also carry `"recommended": <1, 2, or 3>` — the option number picked under the Recommended-comment rule — and `"recommended_reason": "<one short line saying why this option>"`. An entry without a recommended field is incomplete, same as a missing options array.
+- Every surfaced entry also carries `"liked": true/false` — whether the post was liked during the sweep (pod mode).
 - **One comment per post, one reply per comment — across ALL days, not just today.** Before surfacing anything, check the guard against every prior day's sweep file and the running already-commented list. A post the user already commented on is never re-surfaced, even if it appears fresh again.
 - Sweep-time comment counts routinely differ from live counts at posting time — always report both, and verify post identity by author and URL, never by a hook or figure alone.
 - Large threads (100+ comments) that cannot be fully verified are held with no card until a full thread verification is possible.
@@ -170,7 +180,7 @@ Scheduled sweeps no longer dump all cards at once after the full batch. Each swe
 - **State file:** every wave reads the day's `sweeps/YYYY-MM-DD.json` first if it exists and APPENDS its entries to `pod_surfaced` / `self_surfaced` — never overwrite the file or another wave's entries. Each entry's `sweep` field names its wave (e.g. `pod-morning-w1`, `self-evening-w3`).
 - **Wave reports:** each wave's report says "WAVE N OF 3" at the top. Waves 1–2 end with: "More waves follow — posting is held until the final wave." Wave 3 ends with: "Final wave — sweep complete, the posting queue may now run."
 - **Posting gate (WhatsApp chat):** taps on wave 1–2 cards are QUEUED, not posted — record each tap in `~/workspace/goals/linkedin-propel-engagement-copilot/hidden_files/posting-queue-YYYY-MM-DD-<slot>.json` in tap order, and tell the user it is queued until the sweep completes. When the final wave (w3) reports, run the whole queue in tap order in ONE browser task, with the usual pre-post checks in both sorts and human pacing. Taps that arrive after the final wave has already reported post immediately, the normal way.
-- **Post all recommended (added 2026-12-02):** after the final wave (w3) reports, the main agent presents ONE button — **Post all recommended (N)** — where N is the number of unposted cards in this sweep that carry a recommended option. Scope is this sweep only: cards from earlier sweeps or days are never swept into it. One tap queues every recommended option, in wave/card order, into the posting-queue file and runs the posting task: one browser task, full pre-post checks in both sorts, human pacing, 20 seconds between posts. A tap on it is the user's explicit approval of those exact recommended texts as a batch. Any comment that fails the pre-post check (already commented, thread unverifiable, guard-held) is HELD and reported with its reason, not posted — the rest still go out. Report each posted comment verified live. Per-card POST 1/2/3 taps still work exactly as before; Post all recommended is an additional option, not a replacement. If a sweep surfaces no cards, no button appears. If the final wave fails, hold the queue and surface the failure, same as the existing rule.
+- **Post all recommended (added 2026-12-02):** after the final wave (w3) reports, the main agent presents ONE button — **Post all recommended (N)** — where N is the number of unposted cards in this sweep that carry a recommended option. Scope is this sweep only: cards from earlier sweeps or days are never swept into it. One tap queues every recommended option, in wave/card order, into the posting-queue file and runs the posting task: one browser task, full pre-post checks in both sorts, human pacing, 20 seconds between posts. A tap on it is the user's explicit approval of those exact recommended texts as a batch. Any comment that fails the pre-post check (already commented, thread unverifiable, guard-held) is HELD and reported with its reason, not posted — the rest still go out. Report each posted comment verified live. Every comment posted from the queue is liked after it verifies live (see the submission protocol's like step). Per-card POST 1/2/3 taps still work exactly as before; Post all recommended is an additional option, not a replacement. If a sweep surfaces no cards, no button appears. If the final wave fails, hold the queue and surface the failure, same as the existing rule.
 - **Failed wave:** if a non-final wave fails, its slice is skipped that round and the queue still runs when the final wave reports — note the gap. If the final wave itself fails, hold the queue and surface the failure to the user instead of posting blind.
 - **Manual sweeps** (`run propel sweep` / `run self sweep` from chat) follow the same waves, driven from the WhatsApp chat: one browser task per wave, cards delivered between waves, taps queued, posting only after the last wave.
 
@@ -249,6 +259,7 @@ When instructed to "Run self sweep", "Self mode", or "Check my comments":
      - Open the post and scroll to the target comment; click **Reply** under that specific comment — never the top-level comment box.
      - Type the approved text into the reply box with the same dwell, keystroke pacing, and proofreading pause.
      - Verify the reply renders nested under the target comment before confirming in chat.
+     - The protocol's like-your-own-comment step applies here too — like your reply once it renders nested.
    - One reply per comment: a second tap on an already-replied card requires explicit user confirmation first.
 
 7. **State Tracking**:
@@ -290,6 +301,7 @@ When the user replies with approval (e.g. `POST 1`, `Lee: POST 2` from a tapped 
    - Scroll slightly to confirm appearance.
    - If a submit attempt has an unknown outcome (failed submit, retry error, tab bounce), re-check the thread in both sorts BEFORE re-posting — never blindly re-post. A first submit sometimes fails with no duplicate; verify by count plus the live comment.
    - For self-mode replies, LinkedIn pre-fills an @mention of the commenter in the reply box — remove it (Ctrl+A + Backspace if it is a mention chip) so the posted text is exactly the approved text.
+   - **Like your own comment (added 2026-12-03):** once the comment is verified live, pause 2–4 seconds, find the just-posted comment by its text, and like it: check its Like button state first and click only if not already pressed, then verify the pressed state. One click, never two. If the button is missing, the state is unclear, or the like does not register, leave it and say so in the confirmation — never click twice. This applies to pod comments, self-mode replies (nested under the target comment), and every comment posted from a queue or Post all recommended. Record `"own_comment_liked": true/false` on the posted entry.
 
 7. **Strict pacing on every action (posting, including queued comments)**:
    - Strict human pacing applies to every action inside a profile — not just harvesting, but posting too. When a queue of approved comments is being posted, handle each one at full human pace (the full dwell, reading scroll, keystroke jitter, and proofreading pause above) and wait 20 seconds between finishing one post and opening the next. Never rush through a queue.
@@ -299,6 +311,7 @@ When the user replies with approval (e.g. `POST 1`, `Lee: POST 2` from a tapped 
      > ✅ **Successfully published to [Creator Name]'s post!**
      > 💬 *"[Comment Text]"*
      > 🔗 [Open Post on LinkedIn]([Exact Post URL])
+   - Say whether your own comment was liked; if the like did not register, say so plainly.
 
 8. **State Tracking**:
    - Record the post URL in your internal memory so this post is never re-surfaced or re-commented on today.
