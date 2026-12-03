@@ -104,6 +104,14 @@ When instructed to "Check pod posts", "Run Propel sweep", or when triggered on a
    - **Zero Parentheses**: NEVER include `(` or `)` anywhere in the comment text. Use dashes or rephrase naturally.
    - **Peer-to-Peer Tone**: Speak as an experienced engineering leader and practical tech realist.
 
+   ### ⭐ Recommended comment (one of the three — added 2026-12-02)
+   After drafting the 3 options, pick ONE as the recommended comment and mark it on the card and in the state file (see State Tracking). Judge the pick on the post and the author, never on the option number — never default to the same angle every time:
+   - Which option best fits what the author is actually trying to do in this post, and promotes the post — adds something worth saying, not empty praise?
+   - Which is the most vocal and specific — the one that would actually move the conversation?
+   - The operator's stance is anti-hype and anti-AI-hype: realist, humanist, fight the hype. When the post is hype, the grounded counter-perspective is usually the recommended one. When the post is solid work with real substance, the supportive option that names what is actually good can be the recommended one. Support is earned by the post, never given by default.
+   - The recommended option must still obey every Strict Commenting Rule above (12–20 words, no emojis, no parentheses, no generic praise).
+   - Another operator using this skill from the repo sets their own stance here — the rule is "the recommended pick follows the operator's stated stance", and Siva's anti-hype realist humanist stance above is the worked example.
+
 4. **Deliver 1-Reply Action Card in Chat**:
    Format each post into the exact markdown structure below:
 
@@ -129,10 +137,12 @@ When instructed to "Check pod posts", "Run Propel sweep", or when triggered on a
 👉 **How to Publish:**
 • **Tap one of the buttons directly below this card** to post that comment (one tap per comment).
 • Or reply `POST 1`, `POST 2`, or `POST 3` with the creator's name (e.g. `Lee: POST 2`), or type a custom edit.
+• The recommended option is marked ⭐ Recommended on the card. Or wait for the final wave and tap **Post all recommended** to post every card's recommended comment at once (see Posting gate).
 
 ### Tappable approval buttons (frictionless posting)
 - Deliver each POD ALERT card as its OWN chat bubble (separate bubbles via message breaks), with that card's own `muse.create_options` widget attached directly beneath the card — one widget per card, never a single combined widget at the end of the output. The user reviews a card and taps without scrolling up and down.
 - Label each card's buttons `POST 1`, `POST 2`, `POST 3`. Each widget is created for exactly one card, so a tap on it maps unambiguously to that card's option N.
+- Mark the recommended option on the card: its angle heading carries `⭐ Recommended`, and one line under the options names it: `⭐ Recommended: POST N — <one-line reason>`.
 - The per-card buttons stay live under their cards for the whole queue. After a tapped comment is posted and verified, confirm in chat and point the user to the next card's buttons below its card — do not send a fresh combined widget.
 - One comment per post: if the user taps another option on a card that was already posted to, confirm with the user before posting a second comment on the same post.
 - Typed replies keep working exactly as before (`POST 1`, `Lee: POST 2`, or a custom edit). A reply of `done` or `skip rest` ends the queue.
@@ -143,6 +153,7 @@ When instructed to "Check pod posts", "Run Propel sweep", or when triggered on a
 
 - Each day's sweep writes to `sweeps/YYYY-MM-DD.json`: pod posts under `pod_surfaced`, self-mode comments under `self_surfaced`.
 - Every surfaced entry MUST carry an `"options"` array of exactly 3 strings, in order — the drafted options must survive in the state file even if the chat report gets summarized. A report that names a post without its 3 verbatim options is an incomplete run.
+- Every surfaced entry MUST also carry `"recommended": <1, 2, or 3>` — the option number picked under the Recommended-comment rule — and `"recommended_reason": "<one short line saying why this option>"`. An entry without a recommended field is incomplete, same as a missing options array.
 - **One comment per post, one reply per comment — across ALL days, not just today.** Before surfacing anything, check the guard against every prior day's sweep file and the running already-commented list. A post the user already commented on is never re-surfaced, even if it appears fresh again.
 - Sweep-time comment counts routinely differ from live counts at posting time — always report both, and verify post identity by author and URL, never by a hook or figure alone.
 - Large threads (100+ comments) that cannot be fully verified are held with no card until a full thread verification is possible.
@@ -153,12 +164,13 @@ When instructed to "Check pod posts", "Run Propel sweep", or when triggered on a
 
 Scheduled sweeps no longer dump all cards at once after the full batch. Each sweep runs in **3 sequential waves, 15 minutes apart, one LinkedIn session at a time — never parallel, never multiple sessions or subagents at once**. Each wave delivers its own cards as soon as it finishes, so the user can start tapping while later waves are still running.
 
-- **Pod waves** (15 members, 5 per wave, in `members.json` order): Wave A — Madhan Vadlamudi, Sravan Ananthula, Federico Ciucci, Jeffrey Funk, Michael Lee. Wave B — Rajendra Krishna Gokidi, Sridhar Babu, Krishna Kumari Simha, Gaurav Bhargava, Vamsi Minnakanti. Wave C — Robin Jose, Narendra Cherlopalli, Dharani Rangaraj, Aurobinda Mondal, Murali Krishna.
+- **Pod waves** (18 members, in `members.json` order): Wave A — Madhan Vadlamudi, Sravan Ananthula, Michael Lee. Wave B — Rajendra Krishna Gokidi, Sridhar Babu, Krishna Kumari Simha, Gaurav Bhargava, Vamsi Minnakanti. Wave C — Robin Jose, Narendra Cherlopalli, Dharani Rangaraj, Aurobinda Mondal, Murali Krishna, Charan K, Praveen Singh, Harish Agoram, Prem shankar, Akash Shinde.
 - **Self waves** (own posts, 72h window, by recency newest first): Wave 1 — the 4 most recent posts. Wave 2 — posts 5–8. Wave 3 — all remaining posts. If a new post appears between waves and shifts the slices, the state-file dedupe below covers it — never surface the same comment twice.
-- **Wave schedule (PT):** Pod morning 07:45/08:00/08:15; pod midday 12:37/12:52/13:07 (moved from 11:52 so it never overlaps self-midday); pod evening 18:52/19:07/19:22. Self early 06:52/07:07/07:22; self morning 08:52/09:07/09:22; self midday 11:52/12:07/12:22; self afternoon 14:52/15:07/15:22; self evening 17:52/18:07/18:22. No two wave jobs ever overlap.
+- **Wave schedule (PT):** Pod morning 06:00/06:15/06:30; pod midday 11:30/11:45/12:00 (removed 2026-11-30, restored the same day at Siva's request); pod evening 19:30/19:45/20:00. Self early 05:00/05:15/05:30; self morning 07:00/07:15/07:30; self midday 10:30/10:45/11:00; self afternoon 12:30/12:45/13:00; self evening 16:30/16:45/17:00. No two wave jobs ever overlap.
 - **State file:** every wave reads the day's `sweeps/YYYY-MM-DD.json` first if it exists and APPENDS its entries to `pod_surfaced` / `self_surfaced` — never overwrite the file or another wave's entries. Each entry's `sweep` field names its wave (e.g. `pod-morning-w1`, `self-evening-w3`).
 - **Wave reports:** each wave's report says "WAVE N OF 3" at the top. Waves 1–2 end with: "More waves follow — posting is held until the final wave." Wave 3 ends with: "Final wave — sweep complete, the posting queue may now run."
 - **Posting gate (WhatsApp chat):** taps on wave 1–2 cards are QUEUED, not posted — record each tap in `~/workspace/goals/linkedin-propel-engagement-copilot/hidden_files/posting-queue-YYYY-MM-DD-<slot>.json` in tap order, and tell the user it is queued until the sweep completes. When the final wave (w3) reports, run the whole queue in tap order in ONE browser task, with the usual pre-post checks in both sorts and human pacing. Taps that arrive after the final wave has already reported post immediately, the normal way.
+- **Post all recommended (added 2026-12-02):** after the final wave (w3) reports, the main agent presents ONE button — **Post all recommended (N)** — where N is the number of unposted cards in this sweep that carry a recommended option. Scope is this sweep only: cards from earlier sweeps or days are never swept into it. One tap queues every recommended option, in wave/card order, into the posting-queue file and runs the posting task: one browser task, full pre-post checks in both sorts, human pacing, 20 seconds between posts. A tap on it is the user's explicit approval of those exact recommended texts as a batch. Any comment that fails the pre-post check (already commented, thread unverifiable, guard-held) is HELD and reported with its reason, not posted — the rest still go out. Report each posted comment verified live. Per-card POST 1/2/3 taps still work exactly as before; Post all recommended is an additional option, not a replacement. If a sweep surfaces no cards, no button appears. If the final wave fails, hold the queue and surface the failure, same as the existing rule.
 - **Failed wave:** if a non-final wave fails, its slice is skipped that round and the queue still runs when the final wave reports — note the gap. If the final wave itself fails, hold the queue and surface the failure to the user instead of posting blind.
 - **Manual sweeps** (`run propel sweep` / `run self sweep` from chat) follow the same waves, driven from the WhatsApp chat: one browser task per wave, cards delivered between waves, taps queued, posting only after the last wave.
 
@@ -172,6 +184,7 @@ Sweep cards, reply cards, and series drafts can be delivered to the user on What
 - **Delivery:** all 24 scheduled wave cron jobs (9 pod waves, 15 self waves) and the daily series drafter deliver their reports to the WhatsApp chat. To move delivery, set each job's delivery chat to the WhatsApp side chat's chat ID and reword any "main chat" references in the job body to "the WhatsApp chat" so workers describe the right place.
 - **Approvals:** tap the POST 1 / POST 2 / POST 3 buttons where they render, or type `POST 1`, `POST 2`, `POST 3` (optionally with the creator's name, e.g. `Lee: POST 2`) — typed approvals work exactly as in the main chat. `done` / `skip rest` end the queue.
 - **Posting:** unchanged — approvals queue until the final wave reports, then posting runs in one browser task with the usual pre-post checks in both sorts and human pacing. Nothing posts without the user's explicit approval of the exact text.
+- **Post all recommended:** the button renders in the WhatsApp chat after the final wave, same as the per-card buttons. Tapping it queues the sweep's recommended comments for posting with the usual pre-post checks.
 
 ---
 
@@ -199,6 +212,8 @@ When instructed to "Run self sweep", "Self mode", or "Check my comments":
    - **Angle 1 (Adds Depth)**: Answers or extends the comment with a concrete production detail, a number, or the reasoning behind the post.
    - **Angle 2 (Dry Wit)**: A light, dry-humored acknowledgment in the user's voice — warm peer energy, never flattery.
    - **Angle 3 (Socratic Follow-up)**: A question back to the commenter that keeps the thread alive and pulls more signal out of them.
+
+   **Recommended reply (added 2026-12-02):** pick ONE of the 3 replies as the recommended one, by the same rule as Pod Mode's Recommended comment — the reply that best fits the commenter's point, the post, and the operator's stance (anti-hype, realist, humanist, fight the hype), judged per comment, never defaulting to the same angle. Mark it ⭐ Recommended on the card and record `"recommended"` (1, 2, or 3) plus `"recommended_reason"` in the `self_surfaced` entry. The Post all recommended button after the final wave covers self-sweep cards the same way: it queues each card's recommended reply, posted nested under the target comment with the usual pre-post checks.
 
 5. **Deliver 1 REPLY ALERT Card per Unanswered Comment**:
    Format each card into the exact markdown structure below. Each card is its OWN chat bubble with its own tappable `POST 1` / `POST 2` / `POST 3` widget directly beneath it — the same per-card button rule as Pod Mode, never a combined widget.
@@ -238,6 +253,7 @@ When instructed to "Run self sweep", "Self mode", or "Check my comments":
 
 7. **State Tracking**:
    - Record each surfaced comment (post URL + commenter name) in the day's sweep state file under `self_surfaced`, so the same comment is never re-surfaced today.
+   - Each `self_surfaced` entry carries the same `"options"` array of exactly 3 strings plus `"recommended"` (1, 2, or 3) and `"recommended_reason"`, as in Pod Mode.
 
 ---
 
