@@ -92,6 +92,27 @@ When you approve a comment via chat, Muse executes with strict anti-bot protecti
 
 ---
 
+## 🔄 Upgrading (existing users)
+
+Already set up? Upgrading never touches your setup. An update only replaces two files — `SKILL.md` and `README.md`. Your `members.json` roster, your wave schedule, and your delivery choice (Muse chat or WhatsApp) stay exactly as they are. No re-setup, nothing posts during an upgrade, and the approval gate doesn't change.
+
+**The one-line way** — say this to your Muse:
+
+> Update my LinkedIn Propel Engine skill from https://github.com/shivashankartummala/linkedin-propel-engine — replace SKILL.md and README.md from the comment-bot folder, keep my members.json.
+
+Your Muse pulls the latest files, swaps them in, and confirms. Because every scheduled wave reads `SKILL.md` first, the new rules apply from your very next sweep — no restart needed.
+
+**The manual way** — download `comment-bot/SKILL.md` and `comment-bot/README.md` from the repo and drop them into your skill folder, replacing the old copies. Do not touch `members.json`.
+
+**Am I current?** Compare the **Last updated** date at the top of your `SKILL.md` with the one in the repo's `comment-bot/SKILL.md`. Same date = you're on the latest build.
+
+Two ground rules:
+
+- Upgrade between sweeps, not mid-wave, so a running sweep doesn't read a half-swapped file.
+- If a release ever changes the schedule itself (wave times, roster split) or adds a setup choice, the announcement will say so — a file swap alone won't apply that part; ask your Muse to apply it too.
+
+---
+
 ## 🛡️ Strict Commenting Rules (Enforced by Muse)
 
 - **Strictly Zero Emojis**: Absolutely no emojis (no rockets, smileys, thumbs up, etc.) inside the comments. Clean, pure professional prose only.
