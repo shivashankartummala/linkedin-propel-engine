@@ -35,6 +35,8 @@ Everything runs from plain chat messages — no CLI, nothing to configure after 
 | Tap `POST 1` / `POST 2` / `POST 3` under a card | Approves that exact comment (or reply) and posts it via the browser with human pacing. |
 | Tap `Post all recommended` after the final wave | Posts every card's recommended comment in this sweep at once, with the usual pre-post checks; any comment that fails a check is held and reported, not posted. |
 | Tap `Post selected + recommended for the rest` after the final wave | Posts each card's explicitly picked option where you tapped one, and the recommended option for every other card in this sweep, with the usual pre-post checks; no number is shown on the button, since the batch mixes your picks with the recommended for the rest. Any comment that fails a check is held and reported, not posted. |
+
+**Hook-match gate (added 2026-12-10):** before posting, the live post's first lines are compared against the hook recorded on the card. If the post is materially about something else than the hook the options were drafted against, that card is held, its options are voided, and a corrected card is surfaced for a fresh tap — the rest of the batch still posts. Sweep hooks are recorded as verbatim quotes of the post's first 1–2 lines so this check has something solid to compare.
 | `Lee: POST 2` (typed) | The same approval in text form — creator name + option number. Sending your own edited comment text works too. |
 | `done` or `skip rest` | Ends the current queue; untapped options are dropped. |
 | `add <profile URL or name> to the pod` | Adds a creator to `members.json` (name matches are confirmed with you before saving). |
