@@ -41,6 +41,7 @@ Everything runs from plain chat messages — no CLI, nothing to configure after 
 | `done` or `skip rest` | Ends the current queue; untapped options are dropped. |
 | `add <profile URL or name> to the pod` | Adds a creator to `members.json` (name matches are confirmed with you before saving). |
 | `remove <name> from the pod` | Removes a creator from `members.json`. |
+| `stop author comments` | Turns off the automatic author's comment on your series posts. `start author comments` turns it back on. |
 
 First run with an empty `members.json`? Just say `run propel sweep` — Muse runs the guided setup first (your own profile URL + your pod list), then sweeps.
 
@@ -64,6 +65,8 @@ Run **`run self sweep`** and Muse flips the lens:
 3. Tap the button beneath the card and Muse posts the reply **nested under that exact comment**, using the same human-mimicking protocol.
 
 Comments you wrote yourself and threads you already answered are skipped automatically.
+
+**Author's comment (added 2026-12-11):** if you publish a daily series, self sweeps also check your series posts from the last 24 hours. A series post with no top-level comment from you gets a fixed author's comment posted automatically — one pre-approved template for question days, one for breakdown days — with the usual thread check in both sorts, human pacing, verified live, your comment liked, and reported in the sweep summary. If you already commented top-level, manually or otherwise, it's skipped. This is the one standing exception to tap-to-approve: the template texts are approved once, up front. Say `stop author comments` to turn it off, or ask Muse to change the template wording.
 
 ---
 
